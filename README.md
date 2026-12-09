@@ -4,9 +4,9 @@
 
 Jiehui Tang · Yunlong Yu · Jungong Han · Zhongfei Zhang
 
-[![Project Page](https://img.shields.io/badge/Project-Page-brightgreen)](https://tangjieh.github.io/DEE/) &nbsp; <img alt="Paper — Coming Soon" src="https://img.shields.io/badge/Paper-Coming%20Soon-lightgrey">
+[![Project Page](https://img.shields.io/badge/Project-Page-brightgreen)](https://tangjieh.github.io/DEE/) &nbsp; `Paper · Coming Soon`
 
-[![Overview of the DEE evaluation protocol and source-contained evidence compaction](assets/images/method-overview.png)](https://tangjieh.github.io/DEE/)
+![Overview of the DEE evaluation protocol and source-contained evidence compaction](assets/images/method-overview.png)
 
 ## Overview
 
