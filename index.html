@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Decision-Evidence Efficiency and source-contained evidence compaction for long-video question answering.">
+<meta name="theme-color" content="#f5f8fc">
+<title>Beyond Temporal Coverage · DEE</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f5f8fc;
+  --ink: #112538;
+  --muted: #4a6070;
+  --rule: #d8e1ea;
+  --accent: #176969;
+  --blue: #174d84;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+a { color: var(--blue); text-underline-offset: .22em; }
+a:hover { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.wrap { width: min(70rem, calc(100% - 3rem)); margin-inline: auto; }
+header { border-bottom: 1px solid var(--rule); }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.2rem; padding-block: 1rem; }
+nav a { text-decoration: none; font-size: .92rem; font-weight: 600; }
+nav .brand { margin-right: auto; color: var(--accent); font-weight: 750; letter-spacing: .14em; }
+.hero { padding-block: clamp(3rem, 7vw, 6rem) 2.3rem; }
+h1, h2 { font-family: Georgia, serif; letter-spacing: -.025em; line-height: 1.12; }
+h1 { margin: 0; font-size: clamp(2.55rem, 5.8vw, 5.1rem); font-weight: 600; }
+.subtitle { max-width: 35ch; margin: .7rem 0 1.4rem; font-size: clamp(1.17rem, 2.2vw, 1.55rem); color: var(--muted); line-height: 1.38; }
+.authors { margin: 0; font-weight: 650; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.35rem; }
+.hero-actions a { padding: .47rem .93rem; border: 1px solid var(--rule); border-radius: .4rem; text-decoration: none; font-weight: 650; }
+.hero-actions a:first-child { background: var(--blue); color: white; border-color: var(--blue); }
+figure { margin: 0; padding: clamp(.65rem, 2vw, 1.35rem); background: white; border: 1px solid var(--rule); border-radius: .7rem; box-shadow: 0 12px 30px #213f5810; }
+figure a { display: block; }
+img { display: block; width: 100%; height: auto; }
+figcaption { margin: .8rem .2rem .1rem; color: var(--muted); font-size: .9rem; }
+.stats { margin: 1.65rem 0 0; padding: 1rem 0; display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--rule); }
+.stats div { padding: 0 .9rem; }
+.stats div + div { border-left: 1px solid var(--rule); }
+.stats dt { color: var(--accent); font-size: clamp(1.45rem, 4vw, 2.25rem); font-weight: 720; letter-spacing: -.035em; line-height: 1.25; }
+.stats dd { margin: .2rem 0 0; color: var(--muted); font-size: .91rem; }
+section { margin-block: 3.25rem; scroll-margin-top: 1.5rem; }
+h2 { margin: 0 0 .8rem; font-size: clamp(1.75rem, 3.4vw, 2.55rem); }
+h3 { margin: 0 0 .35rem; font-size: 1rem; }
+section p { max-width: 77ch; margin: 0 0 1rem; }
+.routes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; margin-block: 1.35rem; }
+.routes article { border-top: 2px solid var(--blue); padding: .85rem 0 0; }
+.routes article + article { border-color: var(--accent); }
+.routes p { margin: 0; color: var(--muted); }
+.resources { border-top: 1px solid var(--rule); padding-top: 1.6rem; }
+footer { padding-block: 1.55rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+@media (max-width: 38rem) {
+  .wrap { width: calc(100% - 1.75rem); }
+  nav .brand { width: 100%; }
+  .routes { grid-template-columns: 1fr; }
+  .stats div { padding-inline: .55rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Project navigation">
+    <a class="brand" href="./" aria-label="DEE project home">DEE</a>
+    <a href="#overview">Overview</a>
+    <a href="#compaction">Compaction</a>
+    <a href="#resources">Resources</a>
+    <a href="https://github.com/TangJieH/DEE">GitHub</a>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Beyond Temporal Coverage</h1>
+    <p class="subtitle">Evaluating and Compacting Temporal Evidence for Long-Video Question Answering</p>
+    <p class="authors">Jiehui Tang · Yunlong Yu · Jungong Han · Zhongfei Zhang</p>
+    <div class="hero-actions">
+      <a href="#overview">Explore the framework</a>
+      <a href="#resources">Publication &amp; resources</a>
+    </div>
+  </div>
+  <figure>
+    <a href="method-overview.png"><img src="method-overview.png" width="1576" height="606" alt="Submitted frames and intervals flow through source-contained compaction and a shared observer, followed by the frozen Reader and DEE evaluation."></a>
+    <figcaption>Framework overview. A common observer and frozen Reader evaluate both the original submission and the compacted evidence.</figcaption>
+  </figure>
+  <dl class="stats">
+    <div><dt>15</dt><dd>upstream systems</dd></div>
+    <div><dt>7,413</dt><dd>questions</dd></div>
+    <div><dt>770</dt><dd>CG-Bench videos</dd></div>
+  </dl>
+
+  <section id="overview">
+    <h2>Decision-Evidence Efficiency</h2>
+    <p>How much of a long video does a system need to support a correct answer? Discrete source frames and temporal intervals offer different kinds of observations. DEE compares those submissions under a shared frame budget and a frozen Reader. It measures answer recoverability, native temporal duration, and how a correct response changes when a local group of observed frames is removed.</p>
+  </section>
+
+  <section id="compaction">
+    <h2>Source-Contained Evidence Compaction</h2>
+    <p>Compaction reorganizes the temporal evidence supplied by each upstream system. Shortening an interval can shift the sampler away from a decisive event even when the event remains within the retained support. The framework addresses evidence allocation and observation preservation under two operating conditions.</p>
+    <div class="routes">
+      <article>
+        <h3>Prior Demand-Aware Compaction (DAC)</h3>
+        <p>Uses a method-level prior, question cues, and a source preview to assign a retention budget, then selects complementary observations within that budget.</p>
+      </article>
+      <article>
+        <h3>Verification-Guided Observation-Consistent Compaction (VOCC)</h3>
+        <p>When verified observations are available, reconstructs shorter temporal supports that reproduce the target input under the common observer.</p>
+      </article>
+    </div>
+    <figure>
+      <a href="compaction-mechanism.png"><img src="compaction-mechanism.png" width="1576" height="713" loading="lazy" alt="DAC allocates a budget and ranks evidence layouts, while VOCC reconstructs verified observations using an inverse sampling lattice."></a>
+      <figcaption>DAC and VOCC operate within the original temporal support. Select either figure to view it at full size.</figcaption>
+    </figure>
+  </section>
+
+  <section id="resources" class="resources">
+    <h2>Publication &amp; resources</h2>
+    <p>Paper, code, and benchmark resources will be linked here when available.</p>
+    <p><a href="https://github.com/TangJieH/DEE">View the project repository</a></p>
+  </section>
+</main>
+<footer><div class="wrap">Beyond Temporal Coverage · Project overview</div></footer>
+</body>
+</html>
