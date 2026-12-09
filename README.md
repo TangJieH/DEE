@@ -4,7 +4,7 @@
 
 Jiehui Tang · Yunlong Yu · Jungong Han · Zhongfei Zhang
 
-[Project page](https://tangjieh.github.io/DEE/) · [Motivation and evidence profiles](https://tangjieh.github.io/DEE/#motivation) · [DAC and VOCC](https://tangjieh.github.io/DEE/#compaction)
+[![Project Page](https://img.shields.io/badge/Project-Page-brightgreen)](https://tangjieh.github.io/DEE/) &nbsp; <img alt="Paper — Coming Soon" src="https://img.shields.io/badge/Paper-Coming%20Soon-lightgrey">
 
 [![Overview of the DEE evaluation protocol and source-contained evidence compaction](assets/images/method-overview.png)](https://tangjieh.github.io/DEE/)
 
