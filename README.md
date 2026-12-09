@@ -4,18 +4,18 @@
 
 Jiehui Tang · Yunlong Yu · Jungong Han · Zhongfei Zhang
 
-[Project page](https://tangjieh.github.io/DEE/) · [Method details](https://tangjieh.github.io/DEE/#compaction)
+[Project page](https://tangjieh.github.io/DEE/) · [Motivation and evidence profiles](https://tangjieh.github.io/DEE/#motivation) · [DAC and VOCC](https://tangjieh.github.io/DEE/#compaction)
 
-![Overview of the DEE evaluation protocol and source-contained evidence compaction](method-overview.png)
+[![Overview of the DEE evaluation protocol and source-contained evidence compaction](assets/images/method-overview.png)](https://tangjieh.github.io/DEE/)
 
 ## Overview
 
-How much of a long video does a system need to support a correct answer? We evaluate the temporal evidence submitted by different systems under a shared observation budget and a frozen Reader. **Decision-Evidence Efficiency (DEE)** measures answer recoverability, native temporal duration, and the response to removing local groups of observed frames.
+A temporal span can cover a decisive clue while the sampled frames miss it. **Decision-Evidence Efficiency (DEE)** compares the evidence submitted by different systems under a shared observation budget and a frozen Reader. It measures answer recoverability, retained temporal duration, and the effect of local frame removal.
 
-**Source-Contained Evidence Compaction** reorganizes the submitted evidence. DAC assigns a question-specific retention budget without per-question answer verification. VOCC uses verified observations as reconstruction targets, seeking shorter temporal supports that reproduce those observations under the same sampler.
+**Source-Contained Evidence Compaction** reorganizes each system’s submission. DAC assigns a question-specific retention budget. VOCC uses verified observations to find shorter temporal supports that reproduce the target input under the same sampler.
 
 The evaluation covers **15 upstream systems**, **7,413 questions**, and **770 CG-Bench videos**.
 
-## Release status
+## Resources
 
-This repository hosts the project overview. Paper, code, and benchmark resources will be linked here when available.
+Paper, code, and benchmark data are forthcoming. The project figures are in [assets/images](assets/images).

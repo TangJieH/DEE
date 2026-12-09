@@ -18,47 +18,55 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
 a { color: var(--blue); text-underline-offset: .22em; }
 a:hover { color: var(--accent); }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .wrap { width: min(70rem, calc(100% - 3rem)); margin-inline: auto; }
 header { border-bottom: 1px solid var(--rule); }
-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.2rem; padding-block: 1rem; }
-nav a { text-decoration: none; font-size: .92rem; font-weight: 600; }
-nav .brand { margin-right: auto; color: var(--accent); font-weight: 750; letter-spacing: .14em; }
-.hero { padding-block: clamp(3rem, 7vw, 6rem) 2.3rem; }
-h1, h2 { font-family: Georgia, serif; letter-spacing: -.025em; line-height: 1.12; }
-h1 { margin: 0; font-size: clamp(2.55rem, 5.8vw, 5.1rem); font-weight: 600; }
-.subtitle { max-width: 35ch; margin: .7rem 0 1.4rem; font-size: clamp(1.17rem, 2.2vw, 1.55rem); color: var(--muted); line-height: 1.38; }
-.authors { margin: 0; font-weight: 650; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.35rem; }
-.hero-actions a { padding: .47rem .93rem; border: 1px solid var(--rule); border-radius: .4rem; text-decoration: none; font-weight: 650; }
-.hero-actions a:first-child { background: var(--blue); color: white; border-color: var(--blue); }
-figure { margin: 0; padding: clamp(.65rem, 2vw, 1.35rem); background: white; border: 1px solid var(--rule); border-radius: .7rem; box-shadow: 0 12px 30px #213f5810; }
-figure a { display: block; }
-img { display: block; width: 100%; height: auto; }
-figcaption { margin: .8rem .2rem .1rem; color: var(--muted); font-size: .9rem; }
-.stats { margin: 1.65rem 0 0; padding: 1rem 0; display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--rule); }
-.stats div { padding: 0 .9rem; }
-.stats div + div { border-left: 1px solid var(--rule); }
-.stats dt { color: var(--accent); font-size: clamp(1.45rem, 4vw, 2.25rem); font-weight: 720; letter-spacing: -.035em; line-height: 1.25; }
-.stats dd { margin: .2rem 0 0; color: var(--muted); font-size: .91rem; }
-section { margin-block: 3.25rem; scroll-margin-top: 1.5rem; }
-h2 { margin: 0 0 .8rem; font-size: clamp(1.75rem, 3.4vw, 2.55rem); }
-h3 { margin: 0 0 .35rem; font-size: 1rem; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.15rem; padding-block: .7rem; }
+nav a { text-decoration: none; font-size: .88rem; font-weight: 650; }
+nav .brand { margin-right: auto; color: var(--accent); font-weight: 760; letter-spacing: .14em; }
+.hero { padding-block: clamp(1.65rem, 4vw, 3.05rem) 1.35rem; }
+h1, h2, .panel-title { font-family: Georgia, serif; letter-spacing: -.025em; line-height: 1.15; }
+h1 { margin: 0; font-size: clamp(2.15rem, 5.35vw, 4.15rem); font-weight: 600; }
+.subtitle { margin: .45rem 0 .65rem; font-size: clamp(1.03rem, 2vw, 1.3rem); color: var(--muted); line-height: 1.4; }
+.authors { margin: 0; font-size: .95rem; font-weight: 620; }
+figure { margin: 0; }
+.art { display: block; background: #fff; border: 1px solid var(--rule); border-radius: .6rem; padding: clamp(.55rem, 1.75vw, 1.1rem); }
+.art:hover { border-color: #96afb8; }
+.art img { display: block; width: 100%; height: auto; }
+#overview .art { box-shadow: 0 10px 28px #213f5810; }
+figcaption { margin: .55rem .1rem 0; color: var(--muted); font-size: .88rem; }
+.stats { display: flex; flex-wrap: wrap; gap: .22rem 1.6rem; list-style: none; margin: 1rem 0 0; padding: .75rem 0; border-block: 1px solid var(--rule); color: var(--muted); font-size: .92rem; }
+.stats strong { margin-right: .2rem; color: var(--accent); font-size: 1.08rem; font-variant-numeric: tabular-nums; }
+section { margin-block: 2.9rem; scroll-margin-top: 1rem; }
+h2 { margin: 0 0 .65rem; font-size: clamp(1.7rem, 3.35vw, 2.45rem); }
+h3 { margin: 0 0 .35rem; line-height: 1.35; }
 section p { max-width: 77ch; margin: 0 0 1rem; }
-.routes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; margin-block: 1.35rem; }
-.routes article { border-top: 2px solid var(--blue); padding: .85rem 0 0; }
+.evidence-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.2rem; margin-top: 1.15rem; }
+.evidence-grid figure { display: flex; flex-direction: column; min-width: 0; }
+.panel-title { font-size: clamp(1.18rem, 2.4vw, 1.6rem); margin: 0 0 .55rem; }
+.evidence-grid .art { display: grid; place-items: center; min-height: 0; }
+.evidence-grid .art img { width: auto; max-width: 100%; max-height: 32rem; object-fit: contain; }
+.routes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-block: 1.15rem 1.25rem; }
+.routes article { border-top: 2px solid var(--blue); padding: .72rem 0 0; }
 .routes article + article { border-color: var(--accent); }
 .routes p { margin: 0; color: var(--muted); }
-.resources { border-top: 1px solid var(--rule); padding-top: 1.6rem; }
-footer { padding-block: 1.55rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
-@media (max-width: 38rem) {
-  .wrap { width: calc(100% - 1.75rem); }
-  nav .brand { width: 100%; }
-  .routes { grid-template-columns: 1fr; }
-  .stats div { padding-inline: .55rem; }
+.cases { margin-top: 1.45rem; padding: .8rem 0 0; border-top: 1px solid var(--rule); }
+.cases summary { width: fit-content; color: var(--blue); font-weight: 650; cursor: pointer; }
+.cases figure { margin-top: .7rem; }
+.cases .art { max-width: 58rem; }
+.resources { border-top: 1px solid var(--rule); padding-top: 1.2rem; }
+.resources ul { display: flex; flex-wrap: wrap; gap: .45rem 1.65rem; list-style: none; margin: 0; padding: 0; }
+.resources li { color: var(--muted); }
+.resources strong { color: var(--ink); }
+footer { padding-block: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .88rem; }
+@media (max-width: 44rem) {
+  .wrap { width: calc(100% - 1.6rem); }
+  .evidence-grid, .routes { grid-template-columns: 1fr; }
+  .evidence-grid .art img { max-height: 33rem; }
+  section { margin-block: 2.25rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -68,6 +76,7 @@ footer { padding-block: 1.55rem; border-top: 1px solid var(--rule); color: var(-
   <nav class="wrap" aria-label="Project navigation">
     <a class="brand" href="./" aria-label="DEE project home">DEE</a>
     <a href="#overview">Overview</a>
+    <a href="#motivation">Motivation</a>
     <a href="#compaction">Compaction</a>
     <a href="#resources">Resources</a>
     <a href="https://github.com/TangJieH/DEE">GitHub</a>
@@ -78,51 +87,69 @@ footer { padding-block: 1.55rem; border-top: 1px solid var(--rule); color: var(-
     <h1>Beyond Temporal Coverage</h1>
     <p class="subtitle">Evaluating and Compacting Temporal Evidence for Long-Video Question Answering</p>
     <p class="authors">Jiehui Tang · Yunlong Yu · Jungong Han · Zhongfei Zhang</p>
-    <div class="hero-actions">
-      <a href="#overview">Explore the framework</a>
-      <a href="#resources">Publication &amp; resources</a>
-    </div>
   </div>
-  <figure>
-    <a href="method-overview.png"><img src="method-overview.png" width="1576" height="606" alt="Submitted frames and intervals flow through source-contained compaction and a shared observer, followed by the frozen Reader and DEE evaluation."></a>
-    <figcaption>Framework overview. A common observer and frozen Reader evaluate both the original submission and the compacted evidence.</figcaption>
+  <figure id="overview">
+    <a class="art" href="assets/images/method-overview.png"><img src="assets/images/method-overview.png" width="1576" height="606" alt="Submitted frames and intervals, source-contained compaction, a shared observer, and a frozen Reader for DEE evaluation."></a>
+    <figcaption>A shared observer and frozen Reader evaluate the original submission and the compacted evidence under the same frame budget.</figcaption>
   </figure>
-  <dl class="stats">
-    <div><dt>15</dt><dd>upstream systems</dd></div>
-    <div><dt>7,413</dt><dd>questions</dd></div>
-    <div><dt>770</dt><dd>CG-Bench videos</dd></div>
-  </dl>
+  <ul class="stats" aria-label="Evaluation scope">
+    <li><strong>15</strong> upstream systems</li>
+    <li><strong>7,413</strong> questions</li>
+    <li><strong>770</strong> CG-Bench videos</li>
+  </ul>
 
-  <section id="overview">
-    <h2>Decision-Evidence Efficiency</h2>
-    <p>How much of a long video does a system need to support a correct answer? Discrete source frames and temporal intervals offer different kinds of observations. DEE compares those submissions under a shared frame budget and a frozen Reader. It measures answer recoverability, native temporal duration, and how a correct response changes when a local group of observed frames is removed.</p>
+  <section id="motivation">
+    <h2>Why evaluate temporal evidence?</h2>
+    <p>With a 20-frame budget, a span covering 61.4% of a video can contain the decisive clue and still miss it between sampled frames. Even when two submissions support the same correct answer, they can retain very different amounts of video and depend on different local observations. <strong>Decision-Evidence Efficiency (DEE)</strong> measures answer recoverability, retained temporal duration, and how the Reader responds when groups of observed frames are removed.</p>
+    <div class="evidence-grid">
+      <figure>
+        <h3 class="panel-title">When coverage misses the clue</h3>
+        <a class="art" href="assets/images/motivation.png"><img src="assets/images/motivation.png" width="1015" height="1410" loading="lazy" alt="Two CG-Bench cases show a missed cue between sampled frames and a change in answers after removing local frame groups."></a>
+        <figcaption>Two cases trace how the submitted spans, sampled frames, and local removals affect the Reader’s answer.</figcaption>
+      </figure>
+      <figure>
+        <h3 class="panel-title">Evidence profiles across systems</h3>
+        <a class="art" href="assets/images/evidence-profiles.png"><img src="assets/images/evidence-profiles.png" width="980" height="1003" loading="lazy" alt="Radar chart comparing answer recoverability, temporal compactness, local conditional necessity, and DEE across 15 systems."></a>
+        <figcaption>Across 15 systems, answer recoverability (A), temporal compactness (1 − D), and local removal sensitivity (N) describe distinct properties of the evidence.</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section id="compaction">
     <h2>Source-Contained Evidence Compaction</h2>
-    <p>Compaction reorganizes the temporal evidence supplied by each upstream system. Shortening an interval can shift the sampler away from a decisive event even when the event remains within the retained support. The framework addresses evidence allocation and observation preservation under two operating conditions.</p>
+    <p>Shortening an interval can shift the sampling grid away from a decisive observation. DAC and VOCC address this problem within the original evidence submission, with the upstream system and Reader held fixed.</p>
     <div class="routes">
       <article>
         <h3>Prior Demand-Aware Compaction (DAC)</h3>
-        <p>Uses a method-level prior, question cues, and a source preview to assign a retention budget, then selects complementary observations within that budget.</p>
+        <p>Allocates a question-specific retention budget using a method-level prior, question cues, and a preview of the source evidence. The compactor then selects complementary observations within that budget.</p>
       </article>
       <article>
         <h3>Verification-Guided Observation-Consistent Compaction (VOCC)</h3>
-        <p>When verified observations are available, reconstructs shorter temporal supports that reproduce the target input under the common observer.</p>
+        <p>Uses verified observations as reconstruction targets and searches for shorter temporal supports that reproduce the target input under the same sampler.</p>
       </article>
     </div>
     <figure>
-      <a href="compaction-mechanism.png"><img src="compaction-mechanism.png" width="1576" height="713" loading="lazy" alt="DAC allocates a budget and ranks evidence layouts, while VOCC reconstructs verified observations using an inverse sampling lattice."></a>
-      <figcaption>DAC and VOCC operate within the original temporal support. Select either figure to view it at full size.</figcaption>
+      <a class="art" href="assets/images/compaction-mechanism.png"><img src="assets/images/compaction-mechanism.png" width="1576" height="713" loading="lazy" alt="DAC allocates a budget and ranks evidence layouts, while VOCC reconstructs verified observations using an inverse sampling lattice."></a>
+      <figcaption>Budget allocation, evidence selection, and observation-consistent reconstruction.</figcaption>
     </figure>
+    <details class="cases">
+      <summary>View qualitative examples</summary>
+      <figure>
+        <a class="art" href="assets/images/qualitative-cases.png"><img src="assets/images/qualitative-cases.png" width="1361" height="1074" loading="lazy" alt="Side-by-side examples compare unedited or conventionally cropped evidence with DAC and VOCC outputs."></a>
+        <figcaption>Six examples illustrate how changing the sampled observations affects the Reader’s answer.</figcaption>
+      </figure>
+    </details>
   </section>
 
   <section id="resources" class="resources">
-    <h2>Publication &amp; resources</h2>
-    <p>Paper, code, and benchmark resources will be linked here when available.</p>
-    <p><a href="https://github.com/TangJieH/DEE">View the project repository</a></p>
+    <h2>Resources</h2>
+    <ul>
+      <li><strong>Paper</strong> · Forthcoming</li>
+      <li><strong>Code</strong> · Forthcoming</li>
+      <li><strong>Benchmark data</strong> · Forthcoming</li>
+    </ul>
   </section>
 </main>
-<footer><div class="wrap">Beyond Temporal Coverage · Project overview</div></footer>
+<footer><div class="wrap"><a href="https://github.com/TangJieH/DEE">Project repository</a></div></footer>
 </body>
 </html>
